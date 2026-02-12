@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tavleen ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ===== FIRST PAGE LIGHT BACKGROUND ===== */
+.first-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #fff5f9);
+}
+
+/* Title */
+h1 {
+    font-size: 34px;
+    color: #ff4d6d;
+    margin-bottom: 40px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Bigger Buttons */
+button {
+    padding: 16px 35px;   /* bigger */
+    font-size: 18px;      /* bigger text */
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    margin-right: 25px;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #6c757d;
+    color: white;
+    position: absolute;
+}
+
+/* ===== RESULT PAGE PHOTO ROLL ===== */
+.roll-bg {
+    background: url("IMG_6376.jpeg") no-repeat center center/cover;
+    animation: slideDown 2.5s ease forwards;
+}
+
+@keyframes slideDown {
+    from { background-position: center -100vh; }
+    to { background-position: center center; }
+}
+
+/* Bottom-right container */
+.success-message {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;   /* right */
+    align-items: flex-end;       /* bottom */
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* Inner text block */
+.text-block {
+    text-align: center;   /* center align lines */
+    max-width: 320px;
+}
+
+/* Text lines */
+.line {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear 1s forwards;
+    font-weight: bold;
+    color: white;
+    text-shadow: 3px 3px 20px black;
+}
+
+/* Font sizes */
+.line:nth-child(1) { font-size: clamp(24px, 4vw, 40px); }
+.line:nth-child(2),
+.line:nth-child(3) { font-size: clamp(20px, 3.5vw, 32px); }
+
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="first-page" id="mainContent">
+    <h1>Will you be my Valentine, Tavleen? ❤️</h1>
+    <div>
+        <button id="yesBtn">Yes Ofcourse ❤️</button>
+        <button id="noBtn">No 😒</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const body = document.body;
+
+// NO button runs away
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES button click
+yesBtn.addEventListener("click", function() {
+
+    document.getElementById("mainContent").classList.remove("first-page");
+    body.classList.add("roll-bg");
+
+    document.getElementById("mainContent").innerHTML = `
+        <div class="success-message">
+            <div class="text-block">
+                <div class="line" style="animation-delay: 2.5s;">
+                    Yayyyy! 😍
+                </div>
+                <div class="line" style="animation-delay: 4s;">
+                    I knew you couldn’t resist me. 😉
+                </div>
+                <div class="line" style="animation-delay: 5.5s;">
+                    I love you soooo much!! ❤️
+                </div>
+            </div>
+        </div>
+    `;
+
+    startHearts();
+});
+
+// Falling hearts
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+
+    }, 300);
+}
+</script>
+
+</body>
+</html>
